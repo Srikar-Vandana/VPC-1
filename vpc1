@@ -1,0 +1,61 @@
+VPC 1st half:
+
+In Console:
+Search VPC
+- VPC only
+- Give relevant names 
+- IPV4 CIDR 10.0.0.0/16
+- Create
+
+See for IGW Internet Gateway-- 
+- create IGW
+- Create
+
+Create Subnet-- (2)
+- Select VPC
+- give name (public subnet and private-subnet)
+- Which zone -- 1A and 1B
+- Range 10.0.0.0/24 | 10.0.1.0/24
+
+
+Host EC2 Instances
+1) Name: web-server -- new key pair -- Network -> choose vpc devops --> public-subnet -> devops-sg (SSH + HTTP (Anywhere)) -> Launch --> Public IP enable
+
+2) Name: database-server -- choose above key pair --> VPC devops --> private subnet --> existing SG -> launch
+
+3) Launch web-server -->  Connection timed out
+VPC -> Internet -> select -> attach -> devops ok
+
+Route table -> create > public-rt[name] -> devops vpc -> create -> select -> edit -> add -> 0000/0 -> igw -> save
+subnet Assoc -> edit -> subnet -> save
+
+CLI:
+connect
+yum install httpd -y
+rpmquery httpd
+cd /var/www/html/
+echo "This is my apche">index.html
+ll
+cd
+systemctl start httpd
+systemctl enable httpd
+copy public ip paste port 80 http
+
+AWS:
+Instances select db server -> security Inbound -> All icmp ipv4 - 0000/0 -> ok
+
+CLI:
+Ping 10.0.0.160[Same]
+Ping 10.0.0.160
+open key again copy
+vim customer-key.pem
+paste and quit 
+ll -d custom key name
+chmod 400 key name
+ssh -i keyname ec2-user@10.0.0.129[db private adress]
+ping google.com
+
+AWS:
+VPC - Natgateway -> create -> name -> subnet -> public -> allocate ip -> create
+route table -> create -> name [private-subnet] -> devops-vpc-> create -> edit -> add -> 000/0 -> nat gateway -> save
+subnet Assoc -> edit -> private -> save
